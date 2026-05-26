@@ -1,0 +1,12 @@
+# Local development override
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up redis
+# Or just: sudo service redis-server start
+
+version: "3.9"
+
+services:
+  # Only run Redis in Docker for local dev
+  # Run api + worker directly with uv
+  redis:
+    ports:
+      - "6379:6379"

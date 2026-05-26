@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Start the full dev stack (Redis, API, Celery worker, Vite frontend).
+exec "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/scripts/aisec.sh"

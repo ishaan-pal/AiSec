@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface text-gray-100 font-sans antialiased;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(239, 68, 68, 0.06), transparent),
+      radial-gradient(ellipse 50% 30% at 0% 100%, rgba(99, 102, 241, 0.06), transparent);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-blue-500/30 text-white;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-surface-raised/80 backdrop-blur-xl border border-surface-border shadow-card;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand text-white font-semibold text-sm shadow-lg transition-all duration-200;
+  }
+
+  .btn-primary:hover {
+    @apply bg-blue-500;
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-40 pointer-events-none shadow-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-surface-overlay border border-surface-border text-gray-300 text-sm font-medium transition-all;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-surface-border text-white;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-1.5 text-sm text-gray-500 transition-colors;
+  }
+
+  .btn-ghost:hover {
+    @apply text-gray-300;
+  }
+
+  .metric-card {
+    @apply rounded-xl bg-surface-overlay/60 border border-surface-border p-4 transition-colors;
+  }
+
+  .metric-card:hover {
+    @apply border-gray-600;
+  }
+
+  .pb-safe {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0));
+  }
+
+  .alert-error {
+    @apply rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300;
+  }
+
+  .shimmer-bar {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  /* ── Auth screen ───────────────────────────────────────────── */
+  .auth-page {
+    @apply relative min-h-screen overflow-hidden;
+    background: #06080d;
+  }
+
+  .auth-page__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
+    animation: authGridDrift 24s linear infinite;
+  }
+
+  .auth-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+
+  .auth-card {
+    @apply relative rounded-3xl border border-white/[0.08] bg-slate-900/40 backdrop-blur-2xl;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+      0 24px 80px -24px rgba(0, 0, 0, 0.7);
+  }
+
+  .auth-card--glow::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(34, 211, 238, 0.45),
+      rgba(99, 102, 241, 0.2),
+      rgba(239, 68, 68, 0.15),
+      rgba(34, 211, 238, 0.35)
+    );
+    background-size: 300% 300%;
+    animation: gradientX 8s ease infinite;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  .auth-input {
+    @apply w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white
+           placeholder:text-slate-500 transition-all duration-300 outline-none;
+  }
+
+  .auth-input:focus {
+    @apply border-cyan-400/50 bg-slate-950/80;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15), 0 0 24px -4px rgba(34, 211, 238, 0.25);
+  }
+
+  .auth-btn-google {
+    @apply relative w-full flex items-center justify-center gap-3 rounded-xl border border-white/15
+           bg-white/[0.06] py-3.5 text-sm font-semibold text-white overflow-hidden
+           transition-all duration-300;
+  }
+
+  .auth-btn-google:hover:not(:disabled) {
+    @apply border-white/25 bg-white/10 -translate-y-0.5;
+    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5);
+  }
+
+  .auth-btn-google::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.08) 50%,
+      transparent 60%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+
+  .auth-btn-google:hover:not(:disabled)::after {
+    transform: translateX(100%);
+  }
+
+  .auth-btn-submit {
+    @apply relative w-full overflow-hidden rounded-xl py-3.5 text-sm font-bold text-slate-950
+           transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none;
+    background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, #6366f1 100%);
+    background-size: 200% 200%;
+    animation: gradientX 4s ease infinite;
+  }
+
+  .auth-btn-submit:hover:not(:disabled) {
+    @apply -translate-y-0.5 scale-[1.01];
+    box-shadow: 0 16px 40px -8px rgba(34, 211, 238, 0.45);
+  }
+
+  .auth-step-card {
+    @apply relative rounded-2xl border border-white/[0.06] bg-slate-950/50 p-4
+           transition-all duration-300 cursor-default overflow-hidden;
+  }
+
+  .auth-step-card:hover {
+    @apply border-cyan-500/30 -translate-y-1;
+    box-shadow: 0 12px 32px -12px rgba(34, 211, 238, 0.2);
+  }
+
+  .auth-step-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.6), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .auth-step-card:hover::before {
+    opacity: 1;
+  }
+
+  .auth-mode-pill {
+    @apply relative flex rounded-xl bg-slate-950/80 p-1 border border-white/10;
+  }
+
+  .auth-mode-pill__indicator {
+    @apply absolute top-1 bottom-1 rounded-lg bg-gradient-to-r from-cyan-500/90 to-blue-600/90
+           transition-all duration-300 ease-out shadow-lg shadow-cyan-500/20;
+  }
+
+  @keyframes authGridDrift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(48px, 48px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .auth-page__grid,
+    .auth-orb,
+    .auth-card--glow::before,
+    .auth-btn-submit {
+      animation: none !important;
+    }
+    .animate-auth-in-left,
+    .animate-auth-in-right,
+    .animate-auth-in-up {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-600;
+}

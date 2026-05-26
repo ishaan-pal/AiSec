@@ -1,0 +1,4 @@
+redis:  bash scripts/ensure-redis.sh
+worker: bash scripts/run-worker.sh
+api:    bash scripts/run-api-prod.sh
+web:    bash scripts/run-caddy.sh

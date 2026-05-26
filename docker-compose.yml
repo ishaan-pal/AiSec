@@ -1,0 +1,108 @@
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: aisec_postgres
+    restart: unless-stopped
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-aisec}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aisec}
+      POSTGRES_DB: ${POSTGRES_DB:-aisec}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aisec"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: aisec_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    container_name: aisec_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./datasets:/app/datasets
+      - ./generated_attacks:/app/generated_attacks
+      - ./trained_models:/app/trained_models
+      - ./reports:/app/reports
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml
+    environment:
+      - AISEC_DEVICE__DEVICE=cpu
+      - REDIS_URL=redis://redis:6379/0
+      - AISEC_DATABASE_URL=${AISEC_DATABASE_URL:-sqlite:////app/data/aisec.db}
+      - AISEC_FIREBASE_PROJECT_ID=${AISEC_FIREBASE_PROJECT_ID:-}
+      - GOOGLE_APPLICATION_CREDENTIALS=${GOOGLE_APPLICATION_CREDENTIALS:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.worker
+    container_name: aisec_worker
+    restart: unless-stopped
+    volumes:
+      - ./uploads:/app/uploads
+      - ./datasets:/app/datasets
+      - ./generated_attacks:/app/generated_attacks
+      - ./trained_models:/app/trained_models
+      - ./reports:/app/reports
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml
+    environment:
+      - AISEC_DEVICE__DEVICE=auto
+      - REDIS_URL=redis://redis:6379/0
+      - AISEC_DATABASE_URL=${AISEC_DATABASE_URL:-sqlite:////app/data/aisec.db}
+      - AISEC_FIREBASE_PROJECT_ID=${AISEC_FIREBASE_PROJECT_ID:-}
+      - GOOGLE_APPLICATION_CREDENTIALS=${GOOGLE_APPLICATION_CREDENTIALS:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  flower:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.worker
+    container_name: aisec_flower
+    restart: unless-stopped
+    ports:
+      - "5555:5555"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+    command: ["uv", "run", "celery", "-A", "backend.core.celery_app", "flower", "--port=5555", "--broker=redis://redis:6379/0"]
+    depends_on:
+      redis:
+        condition: service_healthy
+
+volumes:
+  redis_data:
+  postgres_data:

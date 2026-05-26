@@ -1,0 +1,25 @@
+# Optional: run production on boot (Linux with systemd, including WSL2 if systemd=true).
+# Install:
+#   sudo cp deploy/systemd/aisec.service /etc/systemd/system/
+#   sudo sed -i "s|/home/ishaan/ai-red-team|$(pwd)|g" /etc/systemd/system/aisec.service
+#   sudo sed -i "s/User=ishaan/User=$USER/" /etc/systemd/system/aisec.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now aisec
+
+[Unit]
+Description=AI Security Platform (production)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ishaan
+WorkingDirectory=/home/ishaan/ai-red-team
+EnvironmentFile=/home/ishaan/ai-red-team/.env
+ExecStart=/home/ishaan/ai-red-team/scripts/prod-start.sh
+ExecStop=/home/ishaan/ai-red-team/scripts/prod-stop.sh
+Restart=on-failure
+RestartSec=10
+# Caddy may need sudo for 80/443 — if so, use prod-start manually or setcap on caddy.
+
+[Install]
+WantedBy=multi-user.target
