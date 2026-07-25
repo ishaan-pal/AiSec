@@ -11,6 +11,7 @@ __pycache__/
 # Data — never commit these
 generated_attacks/
 uploads/
+datasets/cifar-10-python.tar.gz
 data/*.db
 
 # Env & secrets
