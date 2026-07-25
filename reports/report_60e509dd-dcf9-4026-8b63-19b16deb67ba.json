@@ -1,0 +1,407 @@
+{
+  "job_id": "60e509dd-dcf9-4026-8b63-19b16deb67ba",
+  "celery_job_id": "60e509dd-dcf9-4026-8b63-19b16deb67ba",
+  "timestamp": "2026-07-25T17:19:32.820324+00:00",
+  "platform": "AI Security Platform",
+  "version": "0.1.0",
+  "config": {
+    "model": "resnet18",
+    "dataset": "cifar10",
+    "framework": "pytorch",
+    "task": "image_classification",
+    "modality": "image",
+    "attacks": [
+      "fgsm",
+      "pgd"
+    ]
+  },
+  "summary": {
+    "overall_vulnerability": "HIGH",
+    "num_attacks_run": 2,
+    "total_samples": 64,
+    "worst_attack": "fgsm",
+    "clean_accuracy": 0.875
+  },
+  "attacks": [
+    {
+      "attack": "fgsm",
+      "epsilon": 0.03,
+      "clean_accuracy": 0.875,
+      "adversarial_accuracy": 0.4531,
+      "attack_success_rate": 0.5469,
+      "vulnerability_score": "HIGH",
+      "total_samples": 64,
+      "misclassified_clean": 8,
+      "misclassified_adversarial": 35,
+      "saved_samples": [
+        {
+          "index": 0,
+          "true_label": 3,
+          "adversarial_label": 5,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_000_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_000_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_000_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_000_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_000_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_000_diff.png"
+        },
+        {
+          "index": 2,
+          "true_label": 8,
+          "adversarial_label": 1,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_001_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_001_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_001_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_001_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_001_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_001_diff.png"
+        },
+        {
+          "index": 3,
+          "true_label": 0,
+          "adversarial_label": 8,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_002_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_002_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_002_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_002_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_002_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_002_diff.png"
+        },
+        {
+          "index": 5,
+          "true_label": 6,
+          "adversarial_label": 5,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_003_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_003_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_003_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_003_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_003_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_003_diff.png"
+        },
+        {
+          "index": 7,
+          "true_label": 6,
+          "adversarial_label": 3,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_004_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_004_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_004_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_004_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_004_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_004_diff.png"
+        },
+        {
+          "index": 8,
+          "true_label": 3,
+          "adversarial_label": 4,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_005_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_005_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_005_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_005_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_005_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_005_diff.png"
+        },
+        {
+          "index": 9,
+          "true_label": 1,
+          "adversarial_label": 9,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_006_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_006_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_006_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_006_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_006_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_006_diff.png"
+        },
+        {
+          "index": 10,
+          "true_label": 0,
+          "adversarial_label": 3,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_007_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_007_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_007_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_007_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_007_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_007_diff.png"
+        },
+        {
+          "index": 12,
+          "true_label": 5,
+          "adversarial_label": 3,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_008_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_008_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_008_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_008_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_008_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_008_diff.png"
+        },
+        {
+          "index": 16,
+          "true_label": 5,
+          "adversarial_label": 7,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_009_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_009_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_009_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_009_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_009_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_009_diff.png"
+        },
+        {
+          "index": 20,
+          "true_label": 7,
+          "adversarial_label": 1,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_010_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_010_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_010_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_010_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_010_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_010_diff.png"
+        },
+        {
+          "index": 22,
+          "true_label": 4,
+          "adversarial_label": 0,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_011_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_011_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_011_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_011_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_011_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_011_diff.png"
+        },
+        {
+          "index": 25,
+          "true_label": 2,
+          "adversarial_label": 3,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_012_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_012_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_012_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_012_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_012_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_012_diff.png"
+        },
+        {
+          "index": 26,
+          "true_label": 4,
+          "adversarial_label": 7,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_013_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_013_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_013_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_013_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_013_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_013_diff.png"
+        },
+        {
+          "index": 27,
+          "true_label": 0,
+          "adversarial_label": 2,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_014_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_014_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_014_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_014_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_014_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_014_diff.png"
+        },
+        {
+          "index": 28,
+          "true_label": 9,
+          "adversarial_label": 1,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_015_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_015_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_015_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_015_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_015_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/fgsm/sample_015_diff.png"
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "attack": "pgd",
+      "epsilon": 0.03,
+      "clean_accuracy": 0.875,
+      "adversarial_accuracy": 0.2969,
+      "attack_success_rate": 0.7031,
+      "vulnerability_score": "HIGH",
+      "total_samples": 64,
+      "misclassified_clean": 8,
+      "misclassified_adversarial": 45,
+      "saved_samples": [
+        {
+          "index": 0,
+          "true_label": 3,
+          "adversarial_label": 5,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_000_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_000_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_000_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_000_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_000_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_000_diff.png"
+        },
+        {
+          "index": 1,
+          "true_label": 8,
+          "adversarial_label": 1,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_001_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_001_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_001_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_001_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_001_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_001_diff.png"
+        },
+        {
+          "index": 2,
+          "true_label": 8,
+          "adversarial_label": 1,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_002_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_002_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_002_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_002_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_002_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_002_diff.png"
+        },
+        {
+          "index": 3,
+          "true_label": 0,
+          "adversarial_label": 1,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_003_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_003_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_003_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_003_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_003_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_003_diff.png"
+        },
+        {
+          "index": 4,
+          "true_label": 6,
+          "adversarial_label": 4,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_004_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_004_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_004_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_004_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_004_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_004_diff.png"
+        },
+        {
+          "index": 5,
+          "true_label": 6,
+          "adversarial_label": 5,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_005_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_005_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_005_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_005_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_005_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_005_diff.png"
+        },
+        {
+          "index": 6,
+          "true_label": 1,
+          "adversarial_label": 5,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_006_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_006_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_006_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_006_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_006_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_006_diff.png"
+        },
+        {
+          "index": 7,
+          "true_label": 6,
+          "adversarial_label": 4,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_007_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_007_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_007_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_007_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_007_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_007_diff.png"
+        },
+        {
+          "index": 8,
+          "true_label": 3,
+          "adversarial_label": 4,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_008_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_008_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_008_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_008_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_008_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_008_diff.png"
+        },
+        {
+          "index": 9,
+          "true_label": 1,
+          "adversarial_label": 9,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_009_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_009_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_009_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_009_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_009_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_009_diff.png"
+        },
+        {
+          "index": 10,
+          "true_label": 0,
+          "adversarial_label": 3,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_010_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_010_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_010_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_010_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_010_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_010_diff.png"
+        },
+        {
+          "index": 12,
+          "true_label": 5,
+          "adversarial_label": 6,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_011_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_011_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_011_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_011_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_011_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_011_diff.png"
+        },
+        {
+          "index": 16,
+          "true_label": 5,
+          "adversarial_label": 7,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_012_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_012_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_012_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_012_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_012_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_012_diff.png"
+        },
+        {
+          "index": 18,
+          "true_label": 8,
+          "adversarial_label": 0,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_013_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_013_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_013_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_013_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_013_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_013_diff.png"
+        },
+        {
+          "index": 20,
+          "true_label": 7,
+          "adversarial_label": 1,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_014_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_014_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_014_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_014_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_014_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_014_diff.png"
+        },
+        {
+          "index": 22,
+          "true_label": 4,
+          "adversarial_label": 0,
+          "original_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_015_original.npy",
+          "adversarial_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_015_adversarial.npy",
+          "diff_npy": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_015_diff.npy",
+          "original_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_015_original.png",
+          "adversarial_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_015_adversarial.png",
+          "diff_png": "generated_attacks/60e509dd-dcf9-4026-8b63-19b16deb67ba/pgd/sample_015_diff.png"
+        }
+      ],
+      "extra": {}
+    }
+  ]
+}

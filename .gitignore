@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+
+# uv
+.uv/
+
+# Data — never commit these
+generated_attacks/
+uploads/
+data/*.db
+
+# Env & secrets
+.env
+.env.*
+secrets/
+
+# Production frontend build
+frontend/dist/
+deploy/Caddyfile.generated
+.tunnel-url
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

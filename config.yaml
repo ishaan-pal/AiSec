@@ -1,0 +1,49 @@
+platform:
+  name: AI Security Platform
+  version: "0.1.0"
+  cors_origins:
+    - http://localhost:3000
+    - http://127.0.0.1:3000
+
+pipeline:
+  evaluator_key: robustness
+  defense_key: adversarial_training
+  celery_queue: gpu
+
+model:
+  name: resnet18
+  framework: pytorch
+  task: image_classification
+  modality: image
+  num_classes: 10
+  input_shape: [3, 32, 32]
+  weights: NONE
+  checkpoint: trained_models/resnet18_cifar10.pth
+
+dataset:
+  name: cifar10
+  root: datasets
+  batch_size: 64
+  num_workers: 0
+  download: true
+
+attack:
+  enabled:
+    - fgsm
+    - pgd
+  fgsm_epsilon: 0.03
+  pgd_epsilon: 0.03
+  pgd_step_size: 0.007
+  pgd_max_iter: 40
+  pgd_num_random_init: 1
+  art_batch_size: 32
+
+device:
+  device: auto
+
+paths:
+  uploads: uploads
+  datasets: datasets
+  generated_attacks: generated_attacks
+  trained_models: trained_models
+  reports: reports

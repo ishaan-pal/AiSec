@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Data — never bake into image
+datasets/
+generated_attacks/
+reports/
+uploads/
+
+# Git
+.git/
+.gitignore
+
+# Docker
+docker/
+docker-compose.yml
+
+# Dev
+.env
+*.md

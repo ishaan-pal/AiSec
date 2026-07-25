@@ -1,0 +1,114 @@
+{
+  "job_id": "smoke-test-001",
+  "timestamp": "2026-05-25T10:33:20.190623+00:00",
+  "platform": "AI Security Platform",
+  "version": "0.1.0",
+  "config": {
+    "model": "resnet18",
+    "dataset": "cifar10",
+    "framework": "pytorch",
+    "attacks": [
+      "fgsm"
+    ]
+  },
+  "summary": {
+    "overall_vulnerability": "CRITICAL",
+    "num_attacks_run": 1,
+    "total_samples": 10,
+    "worst_attack": "fgsm",
+    "clean_accuracy": 1.0
+  },
+  "attacks": [
+    {
+      "attack": "fgsm",
+      "epsilon": 0.03,
+      "clean_accuracy": 1.0,
+      "adversarial_accuracy": 0.3,
+      "attack_success_rate": 0.7,
+      "vulnerability_score": "CRITICAL",
+      "total_samples": 10,
+      "misclassified_clean": 0,
+      "misclassified_adversarial": 7,
+      "saved_samples": [
+        {
+          "index": 0,
+          "true_label": 3,
+          "adversarial_label": 5,
+          "original_npy": "generated_attacks/smoke-test-001/fgsm/sample_000_original.npy",
+          "adversarial_npy": "generated_attacks/smoke-test-001/fgsm/sample_000_adversarial.npy",
+          "diff_npy": "generated_attacks/smoke-test-001/fgsm/sample_000_diff.npy",
+          "original_png": "generated_attacks/smoke-test-001/fgsm/sample_000_original.png",
+          "adversarial_png": "generated_attacks/smoke-test-001/fgsm/sample_000_adversarial.png",
+          "diff_png": "generated_attacks/smoke-test-001/fgsm/sample_000_diff.png"
+        },
+        {
+          "index": 2,
+          "true_label": 8,
+          "adversarial_label": 1,
+          "original_npy": "generated_attacks/smoke-test-001/fgsm/sample_001_original.npy",
+          "adversarial_npy": "generated_attacks/smoke-test-001/fgsm/sample_001_adversarial.npy",
+          "diff_npy": "generated_attacks/smoke-test-001/fgsm/sample_001_diff.npy",
+          "original_png": "generated_attacks/smoke-test-001/fgsm/sample_001_original.png",
+          "adversarial_png": "generated_attacks/smoke-test-001/fgsm/sample_001_adversarial.png",
+          "diff_png": "generated_attacks/smoke-test-001/fgsm/sample_001_diff.png"
+        },
+        {
+          "index": 3,
+          "true_label": 0,
+          "adversarial_label": 8,
+          "original_npy": "generated_attacks/smoke-test-001/fgsm/sample_002_original.npy",
+          "adversarial_npy": "generated_attacks/smoke-test-001/fgsm/sample_002_adversarial.npy",
+          "diff_npy": "generated_attacks/smoke-test-001/fgsm/sample_002_diff.npy",
+          "original_png": "generated_attacks/smoke-test-001/fgsm/sample_002_original.png",
+          "adversarial_png": "generated_attacks/smoke-test-001/fgsm/sample_002_adversarial.png",
+          "diff_png": "generated_attacks/smoke-test-001/fgsm/sample_002_diff.png"
+        },
+        {
+          "index": 5,
+          "true_label": 6,
+          "adversarial_label": 5,
+          "original_npy": "generated_attacks/smoke-test-001/fgsm/sample_003_original.npy",
+          "adversarial_npy": "generated_attacks/smoke-test-001/fgsm/sample_003_adversarial.npy",
+          "diff_npy": "generated_attacks/smoke-test-001/fgsm/sample_003_diff.npy",
+          "original_png": "generated_attacks/smoke-test-001/fgsm/sample_003_original.png",
+          "adversarial_png": "generated_attacks/smoke-test-001/fgsm/sample_003_adversarial.png",
+          "diff_png": "generated_attacks/smoke-test-001/fgsm/sample_003_diff.png"
+        },
+        {
+          "index": 7,
+          "true_label": 6,
+          "adversarial_label": 3,
+          "original_npy": "generated_attacks/smoke-test-001/fgsm/sample_004_original.npy",
+          "adversarial_npy": "generated_attacks/smoke-test-001/fgsm/sample_004_adversarial.npy",
+          "diff_npy": "generated_attacks/smoke-test-001/fgsm/sample_004_diff.npy",
+          "original_png": "generated_attacks/smoke-test-001/fgsm/sample_004_original.png",
+          "adversarial_png": "generated_attacks/smoke-test-001/fgsm/sample_004_adversarial.png",
+          "diff_png": "generated_attacks/smoke-test-001/fgsm/sample_004_diff.png"
+        },
+        {
+          "index": 8,
+          "true_label": 3,
+          "adversarial_label": 4,
+          "original_npy": "generated_attacks/smoke-test-001/fgsm/sample_005_original.npy",
+          "adversarial_npy": "generated_attacks/smoke-test-001/fgsm/sample_005_adversarial.npy",
+          "diff_npy": "generated_attacks/smoke-test-001/fgsm/sample_005_diff.npy",
+          "original_png": "generated_attacks/smoke-test-001/fgsm/sample_005_original.png",
+          "adversarial_png": "generated_attacks/smoke-test-001/fgsm/sample_005_adversarial.png",
+          "diff_png": "generated_attacks/smoke-test-001/fgsm/sample_005_diff.png"
+        },
+        {
+          "index": 9,
+          "true_label": 1,
+          "adversarial_label": 9,
+          "original_npy": "generated_attacks/smoke-test-001/fgsm/sample_006_original.npy",
+          "adversarial_npy": "generated_attacks/smoke-test-001/fgsm/sample_006_adversarial.npy",
+          "diff_npy": "generated_attacks/smoke-test-001/fgsm/sample_006_diff.npy",
+          "original_png": "generated_attacks/smoke-test-001/fgsm/sample_006_original.png",
+          "adversarial_png": "generated_attacks/smoke-test-001/fgsm/sample_006_adversarial.png",
+          "diff_png": "generated_attacks/smoke-test-001/fgsm/sample_006_diff.png"
+        }
+      ],
+      "extra": {}
+    }
+  ]
+}

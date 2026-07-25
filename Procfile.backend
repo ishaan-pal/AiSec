@@ -1,0 +1,4 @@
+# API + GPU worker on your machine (no Vite/Caddy). Pair with Vercel UI + Cloudflare Tunnel.
+redis:  bash scripts/ensure-redis.sh
+worker: bash scripts/run-worker.sh
+api:    bash scripts/run-api-prod.sh

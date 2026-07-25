@@ -1,0 +1,9 @@
+# Add these lines so "aizen.dev" resolves to this machine (pick one IP).
+#
+# Linux / WSL:  sudo tee -a /etc/hosts < deploy/hosts-snippet.txt
+# Windows:     Notepad as Admin → C:\Windows\System32\drivers\etc\hosts
+#
+# Use 127.0.0.1 if you only access from this PC.
+# Use your LAN IP (e.g. 192.168.1.50) if other devices on your network should connect.
+
+127.0.0.1 aizen.dev www.aizen.dev

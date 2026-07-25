@@ -1,0 +1,41 @@
+[project]
+name = "ai-red-team"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "adversarial-robustness-toolbox>=1.20.1",
+    "celery>=5.6.3",
+    "fastapi>=0.136.1",
+    "firebase-admin>=6.6.0",
+    "flower>=2.0.1",
+    "psycopg2-binary>=2.9.10",
+    "pillow>=12.2.0",
+    "pydantic>=2.13.4",
+    "pydantic-settings[yaml]>=2.14.1",
+    "python-multipart>=0.0.29",
+    "pyyaml>=6.0.3",
+    "redis>=7.4.0",
+    "sqlalchemy>=2.0.40",
+    "robustbench>=1.1.1",
+    "torch>=2.5.1",
+    "torchvision>=0.20.1",
+    "uvicorn>=0.47.0",
+]
+
+[dependency-groups]
+dev = [
+    "gunicorn>=26.0.0",
+    "honcho>=2.0.0",
+    "mypy>=2.1.0",
+    "pytest>=9.0.3",
+    "ruff>=0.15.14",
+]
+
+[[tool.uv.index]]
+url = "https://download.pytorch.org/whl/cu121"
+
+[project.scripts]
+train   = "backend.core.trainer:train"
+serve   = "uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000"

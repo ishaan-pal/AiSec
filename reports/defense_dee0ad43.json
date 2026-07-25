@@ -1,0 +1,26 @@
+{
+  "job_id": "dee0ad43",
+  "timestamp": "2026-05-25T09:13:54.320551+00:00",
+  "platform": "AI Security Platform",
+  "version": "0.1.0",
+  "type": "defense_report",
+  "config": {
+    "model": "resnet18",
+    "dataset": "cifar10",
+    "framework": "pytorch",
+    "attack_used": "pgd",
+    "epochs_trained": 20
+  },
+  "hardened_model_path": "trained_models/resnet18_cifar10_hardened_dee0ad43.pth",
+  "comparison": {
+    "clean_accuracy_before": 0.8672,
+    "clean_accuracy_after": 0.7305,
+    "adversarial_accuracy_before": 0.3477,
+    "adversarial_accuracy_after": 0.4492,
+    "attack_success_rate_before": 0.6523,
+    "attack_success_rate_after": 0.5508,
+    "vulnerability_before": "HIGH",
+    "vulnerability_after": "MEDIUM",
+    "robustness_gain": 0.1015
+  }
+}

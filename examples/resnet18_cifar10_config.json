@@ -1,0 +1,20 @@
+{
+  "task": "image_classification",
+  "framework": "pytorch",
+  "num_classes": 10,
+  "input_shape": [3, 32, 32],
+  "normalization_mean": [0.4914, 0.4822, 0.4465],
+  "normalization_std": [0.247, 0.2435, 0.2616],
+  "class_labels": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ]
+}
